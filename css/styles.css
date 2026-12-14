@@ -2139,24 +2139,6 @@ tr:last-child td {
   }
 }
 
-@keyframes page-out {
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-@view-transition {
-  navigation: auto;
-}
-
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -2422,14 +2404,6 @@ body.lang-switching main {
   }
   .site-header.is-open .site-nav a:nth-child(8) {
     animation-delay: 0.24s;
-  }
-
-  ::view-transition-old(root) {
-    animation: page-out 0.18s ease both;
-  }
-
-  ::view-transition-new(root) {
-    animation: page-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
 
@@ -2859,9 +2833,7 @@ body.lang-switching main {
   .quote-rule,
   .stage-item::before,
   .site-nav a,
-  .faq-answer,
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  .faq-answer {
     animation: none !important;
   }
 
