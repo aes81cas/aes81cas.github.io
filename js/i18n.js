@@ -218,7 +218,7 @@
       pageMap = cache.map;
       return Promise.resolve(cache.map);
     }
-    return fetch("/i18n/source-map.json").then(function (response) {
+    return fetch("/i18n/source-map.json", { cache: "no-cache" }).then(function (response) {
       if (!response.ok) throw new Error("Source map unavailable");
       return response.json();
     }).then(function (json) {
@@ -230,7 +230,7 @@
 
   function loadLanguage(lang) {
     if (cache[lang]) return Promise.resolve(cache[lang]);
-    return fetch("/i18n/" + lang + ".json").then(function (response) {
+    return fetch("/i18n/" + lang + ".json", { cache: "no-cache" }).then(function (response) {
       if (!response.ok) throw new Error("Translation file unavailable");
       return response.json();
     }).then(function (json) {
@@ -351,7 +351,11 @@
     } catch (err) {
       urlLang = null;
     }
-    var saved = LANGS.indexOf(urlLang) !== -1 ? urlLang : safeStorageGet();
+    var saved = safeStorageGet();
+    if (LANGS.indexOf(urlLang) !== -1) {
+      saved = urlLang;
+      safeStorageSet(saved);
+    }
     if (saved && saved !== "en") {
       setLanguage(saved, false);
     } else {
