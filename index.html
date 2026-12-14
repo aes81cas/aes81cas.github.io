@@ -3,48 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Northbridge CAS — Creativity, Activity, Service</title>
-  <meta name="description" content="The CAS programme at Northbridge International School. Explore student-led activities in creativity, activity and service — learning that lives beyond the classroom.">
-  <meta name="theme-color" content="#f7f2e9">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>IAES CAS Student Hub — Creativity, Activity, Service</title>
+  <meta name="description" content="A clear, practical guide to Creativity, Activity and Service for IB Diploma students at International Astana English School №81.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='14' cy='15' r='9.5' fill='%23c06a2a'/%3E%3Ccircle cx='26' cy='15' r='9.5' fill='%23167263'/%3E%3Ccircle cx='20' cy='25' r='9.5' fill='%234a59ab'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Northbridge CAS — home">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <circle cx="14" cy="15" r="9.5" fill="#c06a2a" opacity="0.9"/>
-          <circle cx="26" cy="15" r="9.5" fill="#167263" opacity="0.9"/>
-          <circle cx="20" cy="25" r="9.5" fill="#4a59ab" opacity="0.9"/>
-        </svg>
-        <span class="brand-text">
-          <strong>Northbridge</strong>
-          <span>CAS Programme</span>
-        </span>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CAS</span>
+        <span class="brand-name">IAES <span>CAS</span></span>
       </a>
-
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About CAS</a>
-        <a href="activities.html">Activities</a>
-        <a href="stories.html">Stories</a>
-        <a href="join.html">Get involved</a>
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="essentials.html" data-nav="essentials">Essentials</a>
+        <a href="strands.html" data-nav="strands">Strands</a>
+        <a href="outcomes.html" data-nav="outcomes">Outcomes</a>
+        <a href="project.html" data-nav="project">Project</a>
+        <a href="reflection.html" data-nav="reflection">Reflection</a>
+        <a href="sana.html" data-nav="sana">SANA</a>
+        <a href="faq.html" data-nav="faq">FAQ</a>
       </nav>
-
-      <a class="btn btn--small nav-cta" href="join.html">Join CAS</a>
+      <details class="lang-switch" id="lang-switch">
+        <summary aria-label="Choose language — EN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="lang-current">EN</span>
+          <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="lang-menu" role="group" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+          <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Русский</button>
+          <button type="button" data-lang="kk" lang="kk" aria-pressed="false">Қазақша</button>
+        </div>
+      </details>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
@@ -53,324 +55,231 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Creativity · Activity · Service</p>
-          <h1 id="hero-title">Learning that lives <em>beyond</em> the classroom.</h1>
-          <p class="lead">CAS is where Northbridge students turn curiosity into action — building robots, running trails, tutoring neighbours and serving the community around them.</p>
+          <p class="eyebrow">IB Diploma Programme · IAES №81</p>
+          <h1 id="hero-title">CAS, made clear.</h1>
+          <p class="hero-lead">A practical guide to Creativity, Activity and Service — what the IB asks of you, how to plan meaningful experiences, and where your official work belongs.</p>
           <div class="hero-actions">
-            <a class="btn" href="activities.html">
-              Explore activities
+            <a class="button button--primary" href="essentials.html">Start with the essentials</a>
+            <a class="button button--link" href="strands.html">
+              Explore the three strands
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
-            <a class="btn btn--ghost" href="about.html">How CAS works</a>
           </div>
-          <ul class="hero-meta">
-            <li><strong>18</strong><span>months of growth</span></li>
-            <li><strong>7</strong><span>learning outcomes</span></li>
-            <li><strong>3</strong><span>strands, one journey</span></li>
-          </ul>
+          <p class="hero-note">SANA remains the official CAS portfolio.</p>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <article class="art-card art-c">
-            <span class="art-index">01</span>
-            <div class="art-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/><circle cx="12" cy="12" r="3.4"/></svg>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="glance-card">
+            <div class="glance-head">
+              <span>CAS at a glance</span>
+              <span class="glance-dot"></span>
+            </div>
+            <div class="glance-row">
+              <span class="glance-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/><circle cx="12" cy="12" r="3.2"/></svg>
+              </span>
+              <div>
+                <strong>Creativity</strong>
+                <span>Explore and extend ideas</span>
+              </div>
+            </div>
+            <div class="glance-row">
+              <span class="glance-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21"/></svg>
+              </span>
+              <div>
+                <strong>Activity</strong>
+                <span>Move with purpose</span>
+              </div>
+            </div>
+            <div class="glance-row">
+              <span class="glance-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+              </span>
+              <div>
+                <strong>Service</strong>
+                <span>Respond to an authentic need</span>
+              </div>
+            </div>
+            <div class="glance-foot">
+              <span>Official portfolio</span>
+              <strong>SANA</strong>
+            </div>
+          </div>
+          <div class="float-chip float-chip--top">18 months</div>
+          <div class="float-chip float-chip--bottom">7 outcomes</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="CAS at a glance">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat"><strong data-count="18">18</strong><span>months minimum</span></div>
+          <div class="stat"><strong data-count="3">3</strong><span>strands</span></div>
+          <div class="stat"><strong data-count="7">7</strong><span>learning outcomes</span></div>
+          <div class="stat"><strong data-count="1">1</strong><span>collaborative project</span></div>
+          <div class="stat"><strong data-count="3">3</strong><span>formal interviews</span></div>
+        </div>
+        <p class="stats-note">No fixed hour count. CAS is about sustained, meaningful engagement, evidence and reflection.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Start here</p>
+          <h2 id="start-title">A clear path through CAS.</h2>
+          <p class="section-sub">Three places to begin — whether you are new to CAS or checking your progress.</p>
+        </div>
+
+        <div class="card-grid card-grid--3 reveal">
+          <a class="feature-card" href="essentials.html">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h5"/></svg>
+            </span>
+            <h3>Understand the requirements</h3>
+            <p>The IB framework, school expectations and what completion actually requires — without the jargon.</p>
+            <span class="card-link">Read CAS Essentials
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="feature-card" href="project.html">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+            </span>
+            <h3>Plan an experience or project</h3>
+            <p>Turn an interest into purposeful action with the five CAS stages and a project structure that works.</p>
+            <span class="card-link">Open the Project Guide
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="feature-card" href="reflection.html">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z"/></svg>
+            </span>
+            <h3>Reflect and keep evidence</h3>
+            <p>Write reflections that show learning, and connect evidence to the seven outcomes in SANA.</p>
+            <span class="card-link">Read the Reflection Guide
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="strands-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">The three strands</p>
+          <h2 id="strands-title">Creativity. Activity. Service.</h2>
+          <p class="section-sub">One experience can involve more than one strand. Over your CAS programme, aim for a reasonable balance across all three. Examples on this site are illustrations from the handbook, not a list of school activities.</p>
+        </div>
+
+        <div class="card-grid card-grid--3 reveal">
+          <article class="strand-card">
+            <div class="strand-top">
+              <span class="strand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/><circle cx="12" cy="12" r="3.2"/></svg>
+              </span>
+              <span class="badge badge--ib">IB strand</span>
             </div>
             <h3>Creativity</h3>
-            <p>Robotics, film, jazz &amp; murals</p>
+            <p class="strand-def">Exploring and extending ideas leading to an original or interpretive product or performance.</p>
+            <p class="strand-examples"><strong>Examples:</strong> artwork, performance, design, writing, film, music.</p>
+            <a class="text-link" href="strands.html#creativity">Explore Creativity
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
           </article>
-          <article class="art-card art-a">
-            <span class="art-index">02</span>
-            <div class="art-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.4-6.5 4.2 13L16 12h5"/></svg>
+
+          <article class="strand-card">
+            <div class="strand-top">
+              <span class="strand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6 4.2 12 2.4-6H21"/></svg>
+              </span>
+              <span class="badge badge--ib">IB strand</span>
             </div>
             <h3>Activity</h3>
-            <p>Trails, paddling &amp; climbing</p>
+            <p class="strand-def">Physical exertion contributing to a healthy lifestyle.</p>
+            <p class="strand-examples"><strong>Examples:</strong> team or individual sport, fitness, dance, hiking, outdoor challenge.</p>
+            <a class="text-link" href="strands.html#activity">Explore Activity
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
           </article>
-          <article class="art-card art-s">
-            <span class="art-index">03</span>
-            <div class="art-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+
+          <article class="strand-card">
+            <div class="strand-top">
+              <span class="strand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+              </span>
+              <span class="badge badge--ib">IB strand</span>
             </div>
             <h3>Service</h3>
-            <p>Tutoring, gardens &amp; neighbours</p>
-          </article>
-          <div class="art-badge">
-            <strong>1,200+</strong>
-            <span>student ideas launched</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span>Robotics Club</span><span>Community Garden</span><span>Jazz Ensemble</span><span>Peer Tutoring</span><span>Sunrise Run Crew</span><span>Film Collective</span><span>Beach Cleanup</span><span>Tech for Seniors</span>
-        </div>
-        <div class="ticker-group">
-          <span>Robotics Club</span><span>Community Garden</span><span>Jazz Ensemble</span><span>Peer Tutoring</span><span>Sunrise Run Crew</span><span>Film Collective</span><span>Beach Cleanup</span><span>Tech for Seniors</span>
-        </div>
-      </div>
-    </div>
-
-    <section class="section" aria-labelledby="strands-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">What CAS is</p>
-            <h2 id="strands-title">Three ways to grow — one whole person.</h2>
-          </div>
-          <div class="section-head__aside">
-            <p>CAS sits at the heart of the IB Diploma. It asks you to look beyond grades and build a life with curiosity, movement and care at its centre.</p>
-            <p style="margin-top: 0.9rem;"><a class="link-arrow" href="about.html">Read the framework
+            <p class="strand-def">Collaborative and reciprocal engagement with the community in response to an authentic need.</p>
+            <p class="strand-examples"><strong>Examples:</strong> tutoring, environmental action, community projects, support for a local need.</p>
+            <a class="text-link" href="strands.html#service">Explore Service
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a></p>
-          </div>
-        </div>
-
-        <div class="strands reveal">
-          <article class="strand is-c">
-            <span class="ghost-letter" aria-hidden="true">C</span>
-            <div class="strand-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/><circle cx="12" cy="12" r="3.4"/></svg>
-            </div>
-            <h3>Creativity</h3>
-            <p>Making something new — ideas, performances, designs and solutions that didn't exist before.</p>
-            <ul>
-              <li>Robotics &amp; engineering</li>
-              <li>Film, music &amp; theatre</li>
-              <li>Design and public art</li>
-            </ul>
-          </article>
-
-          <article class="strand is-a">
-            <span class="ghost-letter" aria-hidden="true">A</span>
-            <div class="strand-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.4-6.5 4.2 13L16 12h5"/></svg>
-            </div>
-            <h3>Activity</h3>
-            <p>Physical challenge and a healthier relationship with movement — on a team, on a trail, on your own.</p>
-            <ul>
-              <li>Team and individual sport</li>
-              <li>Outdoor adventure</li>
-              <li>Training and wellbeing</li>
-            </ul>
-          </article>
-
-          <article class="strand is-s">
-            <span class="ghost-letter" aria-hidden="true">S</span>
-            <div class="strand-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-            </div>
-            <h3>Service</h3>
-            <p>Meaningful action with and for the community — responding to real needs, not just good intentions.</p>
-            <ul>
-              <li>Tutoring and mentoring</li>
-              <li>Environmental projects</li>
-              <li>Community partnerships</li>
-            </ul>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--panel" aria-labelledby="journey-title">
+    <section class="section" aria-label="Official CAS portfolio">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow eyebrow--teal">How it works</p>
-            <h2 id="journey-title">Every experience follows the same five stages.</h2>
-          </div>
-          <div class="section-head__aside">
-            <p>Investigation, preparation, action, reflection and demonstration. It's a cycle, not a checklist — you can move back and forth as your project grows.</p>
-          </div>
-        </div>
-
-        <ol class="journey reveal">
-          <li class="journey-step">
-            <span class="step-num">01</span>
-            <h3>Investigation</h3>
-            <p>Notice what matters to you and your community. Ask questions before choosing.</p>
-          </li>
-          <li class="journey-step">
-            <span class="step-num">02</span>
-            <h3>Preparation</h3>
-            <p>Plan the who, what and when. Set a goal and decide how you'll know you've grown.</p>
-          </li>
-          <li class="journey-step">
-            <span class="step-num">03</span>
-            <h3>Action</h3>
-            <p>Show up, collaborate and do the work — in the studio, on the trail or in the neighbourhood.</p>
-          </li>
-          <li class="journey-step">
-            <span class="step-num">04</span>
-            <h3>Reflection</h3>
-            <p>Pause to make sense of it. What changed in you? What would you do differently?</p>
-          </li>
-          <li class="journey-step">
-            <span class="step-num">05</span>
-            <h3>Demonstration</h3>
-            <p>Share the evidence and the story with your coordinator, your peers and your community.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="activities-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Where to start</p>
-            <h2 id="activities-title">A few ways students are already showing up.</h2>
-          </div>
-          <div class="section-head__aside">
-            <p>Every activity is student-led and connected to at least one CAS learning outcome. Browse the full directory to find your fit.</p>
-            <p style="margin-top: 0.9rem;"><a class="link-arrow" href="activities.html">All activities
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a></p>
-          </div>
-        </div>
-
-        <div class="activity-grid reveal">
-          <article class="activity-card is-c">
-            <div class="activity-cover">
-              <span class="pill pill--light">Creativity</span>
-              <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/><circle cx="12" cy="12" r="3.4"/></svg>
-            </div>
-            <div class="activity-body">
-              <h3>Robotics &amp; Engineering Club</h3>
-              <p>Design, build and code competition robots with a team of makers — no experience required.</p>
-              <div class="activity-meta">
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>Tuesdays · 15:30–17:00</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Design Lab</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="activity-card is-s">
-            <div class="activity-cover">
-              <span class="pill pill--light">Service</span>
-              <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-            </div>
-            <div class="activity-body">
-              <h3>Community Garden</h3>
-              <p>Grow vegetables with neighbours and supply the local food bank through the harvest season.</p>
-              <div class="activity-meta">
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>Saturdays · 09:00–11:30</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>School Garden</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="activity-card is-a">
-            <div class="activity-cover">
-              <span class="pill pill--light">Activity</span>
-              <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.4-6.5 4.2 13L16 12h5"/></svg>
-            </div>
-            <div class="activity-body">
-              <h3>Sunrise Run Crew</h3>
-              <p>Easy-paced runs along the river before school. Walkers, joggers and racers all welcome.</p>
-              <div class="activity-meta">
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>Mon &amp; Wed · 06:45</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Riverside Track</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="stats-band" aria-label="CAS at a glance">
-      <div class="container">
-        <div class="stats-grid reveal">
-          <div class="stat">
-            <strong data-count="320">320</strong>
-            <span>students in CAS</span>
-          </div>
-          <div class="stat">
-            <strong data-count="12400">12,400</strong>
-            <span>hours logged last year</span>
-          </div>
-          <div class="stat">
-            <strong data-count="38">38</strong>
-            <span>community partners</span>
-          </div>
-          <div class="stat">
-            <strong data-count="96" data-suffix="%">96%</strong>
-            <span>cohort completion</span>
+        <div class="sana-panel reveal">
+          <div class="sana-inner">
+            <p class="eyebrow eyebrow--light">Official record</p>
+            <h2>This hub is a guide. SANA is your portfolio.</h2>
+            <p>Use this site to understand CAS, plan your experiences and prepare your reflections. Record the official evidence in SANA — the platform named in the 2026–27 CAS Student Handbook — and follow your CAS Coordinator's instructions for access.</p>
+            <a class="button button--light" href="sana.html">How SANA works</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--tight" aria-label="Student testimonial">
+    <section class="quote-section" aria-label="From the CAS Student Handbook">
       <div class="container">
-        <div class="quote-block reveal">
-          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-          <blockquote>I signed up to tutor because it looked good on paper. I stayed because of the moment a student I'd been helping for months solved a problem on her own and looked up at me. CAS stopped being a requirement that day. It became the best part of my week.</blockquote>
-          <cite><strong>Priya Nair</strong> · Class of 2026 · Peer Tutoring Network</cite>
+        <div class="quote reveal">
+          <div class="quote-rule"></div>
+          <blockquote>“CAS is your personal journey. Your experiences should reflect your interests, values, goals and willingness to grow.”</blockquote>
+          <cite>CAS Student Handbook 2026–2027</cite>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="stories-title" style="padding-top: 0;">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow eyebrow--indigo">In their own words</p>
-            <h2 id="stories-title">The growth happens in the reflection.</h2>
-          </div>
-          <div class="section-head__aside">
-            <p>Every student keeps a CAS portfolio. These are a few of the moments they chose to write about.</p>
-            <p style="margin-top: 0.9rem;"><a class="link-arrow" href="stories.html">All stories
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a></p>
-          </div>
+    <section class="section section--soft" aria-labelledby="trust-title">
+      <div class="container trust">
+        <div class="reveal">
+          <p class="eyebrow">How to read this site</p>
+          <h2 id="trust-title">Accurate by design.</h2>
         </div>
-
-        <div class="story-grid story-grid--two reveal">
-          <article class="story-card is-s">
-            <span class="pill">Service</span>
-            <blockquote>We planned for forty kilograms of produce. We harvested eighty-four. The numbers matter less than the fact that our neighbours were waiting for them.</blockquote>
-            <div class="person">
-              <span class="person-avatar" aria-hidden="true">AT</span>
+        <div class="trust-copy reveal">
+          <p>This hub is drawn from the IAES CAS handbooks and the IB CAS framework. Where a rule comes from the IB, we say so. Where it is a school expectation, we label it. Where something depends on your own situation, we point you to your CAS Coordinator.</p>
+          <div class="trust-list">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
               <div>
-                <p class="person-name">Aiko Tanaka</p>
-                <p class="person-meta">Community Garden · Class of 2026</p>
+                <strong>IB requirements</strong>
+                <span>The CAS framework that applies to every IB Diploma student.</span>
               </div>
             </div>
-          </article>
-
-          <article class="story-card is-a">
-            <span class="pill">Activity</span>
-            <blockquote>Nobody cares how strong you are alone on a dragon boat. The boat only moves when everyone rows at the same time. I think about that a lot.</blockquote>
-            <div class="person">
-              <span class="person-avatar" aria-hidden="true">LF</span>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h5"/></svg>
               <div>
-                <p class="person-name">Leo Fischer</p>
-                <p class="person-meta">Dragon Boat Team · Class of 2027</p>
+                <strong>School expectations</strong>
+                <span>Local procedures from the IAES CAS handbooks. Confirm current details with the CAS Coordinator.</span>
               </div>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="cta-title" style="padding-top: 0;">
-      <div class="container">
-        <div class="cta-panel reveal">
-          <div class="cta-grid">
-            <div>
-              <p class="eyebrow">Join the programme</p>
-              <h2 id="cta-title">Your CAS starts with one curious question.</h2>
-              <p>Bring an idea — or borrow one. The CAS office will help you turn it into an experience worth reflecting on.</p>
-            </div>
-            <div class="cta-actions">
-              <a class="btn btn--paper" href="join.html">
-                Get involved
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <div>
+                <strong>Official record</strong>
+                <span>SANA is the portfolio the school reviews. This site never replaces it.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -382,44 +291,32 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand brand--footer" href="index.html" aria-label="Northbridge CAS — home">
-            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-              <circle cx="14" cy="15" r="9.5" fill="#c06a2a" opacity="0.9"/>
-              <circle cx="26" cy="15" r="9.5" fill="#167263" opacity="0.9"/>
-              <circle cx="20" cy="25" r="9.5" fill="#4a59ab" opacity="0.9"/>
-            </svg>
-            <span class="brand-text">
-              <strong>Northbridge</strong>
-              <span>CAS Programme</span>
-            </span>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">CAS</span>
+            <span class="brand-name">IAES <span>CAS</span></span>
           </a>
-          <p>The Creativity, Activity and Service programme at Northbridge International School — learning that lives beyond the classroom.</p>
+          <p>A student guide to Creativity, Activity and Service at International Astana English School №81.</p>
         </div>
-
-        <nav class="footer-col" aria-label="Footer">
-          <h3>Explore</h3>
-          <a href="about.html">About CAS</a>
-          <a href="activities.html">Activities</a>
-          <a href="stories.html">Student stories</a>
-          <a href="join.html">Get involved</a>
-        </nav>
-
         <div class="footer-col">
-          <h3>Visit</h3>
-          <p>CAS Hub, Room B2.4<br>2150 Riverside Drive<br>Northbridge, BC</p>
+          <h2>Learn</h2>
+          <a href="essentials.html">CAS Essentials</a>
+          <a href="strands.html">The three strands</a>
+          <a href="outcomes.html">Learning outcomes</a>
+          <a href="project.html">CAS Project Guide</a>
+          <a href="reflection.html">Reflection &amp; Evidence</a>
         </div>
-
         <div class="footer-col">
-          <h3>Contact</h3>
-          <a href="mailto:cas@northbridge.edu">cas@northbridge.edu</a>
-          <a href="tel:+16045550182">+1 (604) 555-0182</a>
-          <p>Office hours<br>Tue–Thu · 12:30–13:30</p>
+          <h2>Official</h2>
+          <a href="sana.html">SANA portfolio</a>
+          <a href="faq.html">CAS FAQ</a>
+          <a href="https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/" target="_blank" rel="noopener">IB CAS overview
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+          </a>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <p>© <span data-year>2026</span> Northbridge International School. All rights reserved.</p>
-        <p class="footer-motto">Creativity · Activity · Service</p>
+        <p data-no-i18n>© <span data-year>2026</span> <span class="footer-copy">International Astana English School №81 · CAS Student Hub</span></p>
+        <p>SANA is the official CAS portfolio. This site is a guide, not an official record.</p>
       </div>
     </div>
   </footer>
