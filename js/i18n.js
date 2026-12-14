@@ -120,7 +120,9 @@
     brandHome: "IAES CAS Student Hub — home",
     backToTop: "Back to top",
     primaryNav: "Primary",
-    footerCopy: "International Astana English School №81 · CAS Student Hub"
+    footerCopy: "International Astana English School №81 · CAS Student Hub",
+    stageWhat: "What you do",
+    stageHow: "How to document it in SANA"
   };
 
   var currentLang = "en";
@@ -174,6 +176,9 @@
     if (top) top.setAttribute("aria-label", t("backToTop"));
     document.querySelectorAll(".footer-copy").forEach(function (el) {
       el.textContent = t("footerCopy");
+    });
+    document.querySelectorAll("[data-label-key]").forEach(function (el) {
+      el.setAttribute("data-label", t(el.getAttribute("data-label-key")));
     });
   }
 
