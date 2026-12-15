@@ -1,10 +1,9 @@
-/* IAES CAS Student Hub — navigation, motion and small UI enhancements.
+/* IAES CAS Student Hub — navigation and restrained, Apple-style motion.
    No dependencies. All motion respects prefers-reduced-motion. */
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(pointer: fine)").matches;
   var fallbackLabels = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -32,6 +31,20 @@
       }
     });
   }
+
+  /* Header hairline after scrolling. */
+  var scrollTicking = false;
+  function updateHeader() {
+    scrollTicking = false;
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  function requestHeaderUpdate() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(updateHeader);
+  }
+  updateHeader();
+  window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
 
   /* Sliding glass indicator for the desktop navigation. */
   var navPill = null;
@@ -71,7 +84,6 @@
     if (instant) navPill.classList.remove("is-ready");
     if (activeNavLink) moveNavPill(activeNavLink);
     if (instant) {
-      // Force layout before enabling the sliding transition.
       void navPill.offsetWidth;
       window.requestAnimationFrame(function () {
         if (navPill) navPill.classList.add("is-ready");
@@ -107,7 +119,7 @@
     });
   }
 
-  /* Mobile navigation. */
+  /* Mobile navigation sheet. */
   function setNav(open) {
     if (!header || !toggle) return;
     header.classList.toggle("is-open", open);
@@ -146,68 +158,7 @@
     });
   }
 
-  /* Reading progress and header state, updated on one animation frame. */
-  var progress = document.createElement("div");
-  progress.className = "scroll-progress";
-  progress.setAttribute("aria-hidden", "true");
-  var progressBar = document.createElement("span");
-  progress.appendChild(progressBar);
-  document.body.insertBefore(progress, document.body.firstChild);
-
-  var toTop = document.createElement("button");
-  toTop.type = "button";
-  toTop.className = "to-top";
-  toTop.setAttribute("aria-label", t("backToTop"));
-  toTop.innerHTML =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>';
-  document.body.appendChild(toTop);
-
-  toTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  });
-
-  document.addEventListener("cas:langchange", function () {
-    toTop.setAttribute("aria-label", t("backToTop"));
-    if (toggle && header) {
-      toggle.setAttribute("aria-label", header.classList.contains("is-open") ? t("closeMenu") : t("openMenu"));
-    }
-  });
-
-  var scrollTicking = false;
-  function updateScrollUI() {
-    scrollTicking = false;
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
-    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
-    toTop.classList.toggle("is-visible", window.scrollY > 640);
-
-    if (!reduceMotion) {
-      var hero = document.querySelector(".hero");
-      if (hero) {
-        var heroExit = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.85)));
-        hero.style.setProperty("--hero-exit", heroExit.toFixed(3));
-      }
-      var pageHero = document.querySelector(".page-hero");
-      if (pageHero) {
-        var pageExit = Math.min(1, Math.max(0, window.scrollY / (pageHero.offsetHeight * 0.85)));
-        pageHero.style.setProperty("--page-exit", pageExit.toFixed(3));
-      }
-    }
-  }
-
-  function requestScrollUI() {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    window.requestAnimationFrame(updateScrollUI);
-  }
-
-  updateScrollUI();
-  window.addEventListener("scroll", requestScrollUI, { passive: true });
-  window.addEventListener("resize", requestScrollUI, { passive: true });
-
-  /* Decide which blocks animate in. Content is always visible without JS. */
+  /* Decide which blocks fade up on scroll. Content is always visible without JS. */
   var revealSet = new Set();
 
   function queueReveal(el, stagger) {
@@ -233,7 +184,6 @@
     revealSet.add(el);
   });
 
-  /* Reading-column blocks animate as they enter the viewport. */
   document.querySelectorAll(".prose > section, .prose > .strand-section, .prose .next-card").forEach(function (section) {
     if (section.querySelector(".faq-list")) return;
     var grids = section.querySelectorAll(":scope > .outcome-grid, :scope > .level-grid, :scope > .card-grid, :scope > .trust-list, :scope > .faq-list");
@@ -259,21 +209,20 @@
     }, delay);
   }
 
-  /* Failsafe: once an entrance animation has had time to finish, make sure
-     the final state is applied even if animation frames were throttled. */
+  /* Failsafe: if animation frames were throttled, apply the final state. */
   document
     .querySelectorAll(".hero-copy > *, .hero-visual, .page-hero .container > *")
     .forEach(function (el) {
-      settleAfter(el, 1700);
+      settleAfter(el, 1300);
     });
 
   function settleReveal(el) {
     var targets = el.classList.contains("is-stagger") ? Array.prototype.slice.call(el.children) : [el];
     targets.forEach(function (target, index) {
-      settleAfter(target, 1500 + Math.min(index, 8) * 40);
+      settleAfter(target, 1200 + Math.min(index, 8) * 40);
     });
     el.querySelectorAll(".quote-rule, .stage-list").forEach(function (target) {
-      settleAfter(target, 1700);
+      settleAfter(target, 1300);
     });
   }
 
@@ -293,101 +242,13 @@
             revealObserver.unobserve(entry.target);
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
       );
 
       revealItems.forEach(function (item) {
         revealObserver.observe(item);
       });
     }
-  }
-
-  /* Count the "CAS at a glance" numbers up when they first appear. */
-  var counters = Array.from(document.querySelectorAll("[data-count]"));
-  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
-    var animateCounter = function (el) {
-      var target = parseInt(el.getAttribute("data-count"), 10);
-      if (isNaN(target)) return;
-      var duration = 1300;
-      var startTime = null;
-      var finished = false;
-
-      function finish() {
-        if (finished) return;
-        finished = true;
-        el.textContent = String(target);
-      }
-
-      function frame(now) {
-        if (finished) return;
-        if (startTime === null) startTime = now;
-        var progressValue = Math.min(1, (now - startTime) / duration);
-        var eased = 1 - Math.pow(1 - progressValue, 4);
-        el.textContent = String(Math.round(target * eased));
-        if (progressValue < 1) window.requestAnimationFrame(frame);
-        else finish();
-      }
-
-      window.setTimeout(finish, duration + 500);
-      window.requestAnimationFrame(frame);
-    };
-
-    var counterObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          counterObserver.unobserve(entry.target);
-          animateCounter(entry.target);
-        });
-      },
-      { threshold: 0.6 }
-    );
-
-    counters.forEach(function (counter) {
-      counterObserver.observe(counter);
-    });
-  }
-
-  /* Subtle pointer tilt on the hero "CAS at a glance" card. */
-  if (finePointer && !reduceMotion) {
-    document.querySelectorAll(".hero-visual").forEach(function (visual) {
-      var card = visual.querySelector(".glance-card");
-      if (!card) return;
-
-      visual.addEventListener("pointermove", function (event) {
-        var rect = visual.getBoundingClientRect();
-        var x = (event.clientX - rect.left) / rect.width - 0.5;
-        var y = (event.clientY - rect.top) / rect.height - 0.5;
-        card.style.setProperty("--tilt-y", (x * 7).toFixed(2) + "deg");
-        card.style.setProperty("--tilt-x", (-y * 6).toFixed(2) + "deg");
-        var cardRect = card.getBoundingClientRect();
-        var glareX = ((event.clientX - cardRect.left) / cardRect.width) * 100;
-        var glareY = ((event.clientY - cardRect.top) / cardRect.height) * 100;
-        card.style.setProperty("--glare-x", glareX.toFixed(1) + "%");
-        card.style.setProperty("--glare-y", glareY.toFixed(1) + "%");
-      });
-
-      visual.addEventListener("pointerleave", function () {
-        card.style.setProperty("--tilt-y", "0deg");
-        card.style.setProperty("--tilt-x", "0deg");
-      });
-    });
-
-    /* A soft spotlight follows the pointer across interactive cards. */
-    var spotlightSelector = ".feature-card, .strand-card, .outcome-card, .level-card, .next-card";
-    document.querySelectorAll(spotlightSelector).forEach(function (card) {
-      card.classList.add("spotlight");
-    });
-
-    document.addEventListener("pointermove", function (event) {
-      var card = event.target.closest ? event.target.closest(".spotlight") : null;
-      if (!card) return;
-      var rect = card.getBoundingClientRect();
-      var x = ((event.clientX - rect.left) / rect.width) * 100;
-      var y = ((event.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty("--mx", x.toFixed(1) + "%");
-      card.style.setProperty("--my", y.toFixed(1) + "%");
-    }, { passive: true });
   }
 
   /* Highlight the current section in the "On this page" list. */
