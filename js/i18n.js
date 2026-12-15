@@ -112,7 +112,8 @@
   var LANGS = ["en", "zh", "ru", "kk"];
   var LANG_ATTR = { en: "en", zh: "zh-Hans", ru: "ru", kk: "kk" };
   var SHORT = { en: "EN", zh: "中文", ru: "RU", kk: "KZ" };
-  var STORAGE_KEY = "iaes-cas-lang";
+  var STORAGE_KEY = "iaes-cas-lang-v2";
+  var LEGACY_STORAGE_KEY = "iaes-cas-lang";
   var EN_UI = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -140,6 +141,9 @@
 
   function safeStorageGet() {
     try {
+      // Clear the old preference key so every visitor starts in English
+      // until they explicitly choose another language in this version.
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
       var value = window.localStorage.getItem(STORAGE_KEY);
       return LANGS.indexOf(value) !== -1 ? value : null;
     } catch (err) {
