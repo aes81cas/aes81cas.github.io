@@ -3776,11 +3776,45 @@ body.lang-switching main {
 
   .js .hero-copy > *,
   .js .page-hero .container > * {
-    animation-duration: 0.6s;
+    animation-duration: 0.42s;
+  }
+
+  .js .hero-copy > *:nth-child(1) {
+    animation-delay: 0.02s;
+  }
+  .js .hero-copy > *:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .js .hero-copy > *:nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .js .hero-copy > *:nth-child(4) {
+    animation-delay: 0.11s;
+  }
+  .js .hero-copy > *:nth-child(5) {
+    animation-delay: 0.14s;
   }
 
   .js .hero-visual {
-    animation-duration: 0.7s;
+    animation-duration: 0.5s;
+    animation-delay: 0.05s;
+  }
+
+  .js .page-hero .container > *:nth-child(1) {
+    animation-delay: 0.02s;
+  }
+  .js .page-hero .container > *:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .js .page-hero .container > *:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .js .page-hero .container > *:nth-child(4) {
+    animation-delay: 0.14s;
+  }
+
+  .js .faq-item[open] .faq-answer {
+    animation: none;
   }
 }
 

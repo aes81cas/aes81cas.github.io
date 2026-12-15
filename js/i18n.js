@@ -262,7 +262,8 @@
     }
 
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var shouldAnimate = !!animate && !reduce;
+    var isDesktop = window.matchMedia("(min-width: 1081px)").matches;
+    var shouldAnimate = !!animate && !reduce && isDesktop;
     var safetyTimer = null;
     if (shouldAnimate) {
       document.body.classList.add("lang-switching");

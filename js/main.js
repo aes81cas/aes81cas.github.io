@@ -158,8 +158,10 @@
     });
   }
 
-  /* Decide which blocks fade up on scroll. Content is always visible without JS. */
+  /* Decide which blocks fade up on scroll. Content is always visible without JS.
+     Scroll reveals run on desktop only so phones stay perfectly smooth. */
   var revealSet = new Set();
+  var enableScrollReveals = !reduceMotion && window.innerWidth > 1080;
 
   function queueReveal(el, stagger) {
     if (!el) return;
@@ -173,35 +175,37 @@
     revealSet.add(el);
   }
 
-  document.querySelectorAll(".reveal").forEach(function (el) {
-    var stagger = el.matches(".card-grid, .stats-grid, .outcome-grid, .level-grid");
-    if (stagger) {
-      el.classList.add("is-stagger");
-      Array.prototype.forEach.call(el.children, function (child, index) {
-        child.style.setProperty("--i", String(index));
-      });
-    }
-    revealSet.add(el);
-  });
-
-  document.querySelectorAll(".prose > section, .prose > .strand-section, .prose .next-card").forEach(function (section) {
-    if (section.querySelector(".faq-list")) return;
-    var grids = section.querySelectorAll(":scope > .outcome-grid, :scope > .level-grid, :scope > .card-grid, :scope > .trust-list, :scope > .faq-list");
-    if (grids.length) {
-      grids.forEach(function (grid) {
-        queueReveal(grid, true);
-      });
-    } else {
-      queueReveal(section, false);
-    }
-  });
-
-  document.querySelectorAll(".faq-list").forEach(function (list) {
-    Array.prototype.forEach.call(list.querySelectorAll(".faq-item"), function (item, index) {
-      item.style.setProperty("--i", String(index));
-      queueReveal(item, false);
+  if (enableScrollReveals) {
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      var stagger = el.matches(".card-grid, .stats-grid, .outcome-grid, .level-grid");
+      if (stagger) {
+        el.classList.add("is-stagger");
+        Array.prototype.forEach.call(el.children, function (child, index) {
+          child.style.setProperty("--i", String(index));
+        });
+      }
+      revealSet.add(el);
     });
-  });
+
+    document.querySelectorAll(".prose > section, .prose > .strand-section, .prose .next-card").forEach(function (section) {
+      if (section.querySelector(".faq-list")) return;
+      var grids = section.querySelectorAll(":scope > .outcome-grid, :scope > .level-grid, :scope > .card-grid, :scope > .trust-list, :scope > .faq-list");
+      if (grids.length) {
+        grids.forEach(function (grid) {
+          queueReveal(grid, true);
+        });
+      } else {
+        queueReveal(section, false);
+      }
+    });
+
+    document.querySelectorAll(".faq-list").forEach(function (list) {
+      Array.prototype.forEach.call(list.querySelectorAll(".faq-item"), function (item, index) {
+        item.style.setProperty("--i", String(index));
+        queueReveal(item, false);
+      });
+    });
+  }
 
   function settleAfter(el, delay) {
     window.setTimeout(function () {
@@ -242,7 +246,7 @@
             revealObserver.unobserve(entry.target);
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+        { threshold: 0, rootMargin: "0px 0px 10% 0px" }
       );
 
       revealItems.forEach(function (item) {
