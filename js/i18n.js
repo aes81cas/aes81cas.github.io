@@ -341,6 +341,7 @@
         var toggle = document.querySelector(".nav-toggle");
         if (header && header.classList.contains("is-open")) {
           header.classList.remove("is-open");
+          document.body.classList.remove("nav-open");
           if (toggle) {
             toggle.setAttribute("aria-expanded", "false");
             toggle.setAttribute("aria-label", t("openMenu"));

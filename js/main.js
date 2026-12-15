@@ -33,10 +33,85 @@
     });
   }
 
+  /* Sliding glass indicator for the desktop navigation. */
+  var navPill = null;
+  var activeNavLink = null;
+  if (nav) {
+    activeNavLink = (currentPage && nav.querySelector('a[data-nav="' + currentPage + '"]')) || null;
+    if (!activeNavLink) activeNavLink = nav.querySelector("a");
+  }
+
+  function moveNavPill(link) {
+    if (!nav || !navPill || !link || window.innerWidth <= 1080) return;
+    var navRect = nav.getBoundingClientRect();
+    var linkRect = link.getBoundingClientRect();
+    navPill.style.setProperty("--pill-w", (linkRect.width + 20).toFixed(1) + "px");
+    navPill.style.setProperty("--pill-x", (linkRect.left - navRect.left - 10).toFixed(1) + "px");
+  }
+
+  function refreshNavPill(instant) {
+    if (!nav) return;
+    if (window.innerWidth <= 1080) {
+      if (navPill) {
+        navPill.classList.remove("is-ready");
+        navPill.style.opacity = "0";
+      }
+      nav.classList.remove("has-pill");
+      return;
+    }
+    if (!navPill) {
+      navPill = document.createElement("span");
+      navPill.className = "nav-pill";
+      navPill.setAttribute("aria-hidden", "true");
+      nav.insertBefore(navPill, nav.firstChild);
+      instant = true;
+    }
+    nav.classList.add("has-pill");
+    navPill.style.opacity = "1";
+    if (instant) navPill.classList.remove("is-ready");
+    if (activeNavLink) moveNavPill(activeNavLink);
+    if (instant) {
+      // Force layout before enabling the sliding transition.
+      void navPill.offsetWidth;
+      window.requestAnimationFrame(function () {
+        if (navPill) navPill.classList.add("is-ready");
+      });
+    }
+  }
+
+  if (nav) {
+    window.requestAnimationFrame(function () {
+      refreshNavPill(true);
+    });
+    nav.addEventListener("pointerover", function (event) {
+      var link = event.target.closest ? event.target.closest("a") : null;
+      if (link) moveNavPill(link);
+    });
+    nav.addEventListener("pointerleave", function () {
+      if (activeNavLink) moveNavPill(activeNavLink);
+    });
+    nav.addEventListener("focusin", function (event) {
+      var link = event.target.closest ? event.target.closest("a") : null;
+      if (link) moveNavPill(link);
+    });
+    nav.addEventListener("focusout", function () {
+      if (activeNavLink) moveNavPill(activeNavLink);
+    });
+    document.addEventListener("cas:langchange", function () {
+      window.requestAnimationFrame(function () {
+        refreshNavPill(true);
+      });
+    });
+    window.addEventListener("resize", function () {
+      refreshNavPill(true);
+    });
+  }
+
   /* Mobile navigation. */
   function setNav(open) {
     if (!header || !toggle) return;
     header.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? t("closeMenu") : t("openMenu"));
     if (open && langSwitch) langSwitch.open = false;
@@ -107,6 +182,19 @@
     progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
     toTop.classList.toggle("is-visible", window.scrollY > 640);
+
+    if (!reduceMotion) {
+      var hero = document.querySelector(".hero");
+      if (hero) {
+        var heroExit = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.85)));
+        hero.style.setProperty("--hero-exit", heroExit.toFixed(3));
+      }
+      var pageHero = document.querySelector(".page-hero");
+      if (pageHero) {
+        var pageExit = Math.min(1, Math.max(0, window.scrollY / (pageHero.offsetHeight * 0.85)));
+        pageHero.style.setProperty("--page-exit", pageExit.toFixed(3));
+      }
+    }
   }
 
   function requestScrollUI() {
@@ -272,6 +360,11 @@
         var y = (event.clientY - rect.top) / rect.height - 0.5;
         card.style.setProperty("--tilt-y", (x * 7).toFixed(2) + "deg");
         card.style.setProperty("--tilt-x", (-y * 6).toFixed(2) + "deg");
+        var cardRect = card.getBoundingClientRect();
+        var glareX = ((event.clientX - cardRect.left) / cardRect.width) * 100;
+        var glareY = ((event.clientY - cardRect.top) / cardRect.height) * 100;
+        card.style.setProperty("--glare-x", glareX.toFixed(1) + "%");
+        card.style.setProperty("--glare-y", glareY.toFixed(1) + "%");
       });
 
       visual.addEventListener("pointerleave", function () {
